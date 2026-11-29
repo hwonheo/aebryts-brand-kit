@@ -87,6 +87,26 @@
       flex-wrap: wrap;
     }
 
+    .draft-link {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--accent);
+      background: var(--accent-glow);
+      border: 1px solid rgba(255, 0, 122, 0.4);
+      padding: 8px 15px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .draft-link:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
     .mode-switch {
       display: inline-flex;
       background: var(--pill-bg);
@@ -375,6 +395,7 @@
       </div>
 
       <div class="controls">
+        <a class="draft-link" href="release-draft.html">Release Drafts →</a>
         <div class="mode-switch" role="group" aria-label="Theme switcher">
           <button class="mode-btn active" id="btn-dark" onclick="setMode('dark')">🌙 Dark</button>
           <button class="mode-btn" id="btn-light" onclick="setMode('light')">☀️ Light</button>
