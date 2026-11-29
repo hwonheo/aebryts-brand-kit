@@ -658,7 +658,7 @@
       <summary>
         <span class="lyrics-summary-text">
           <span class="label">Official Lyrics · Japanese</span>
-          <span class="sub">«Fallen» 정식 가사 · 눌러서 펼치기</span>
+          <span class="sub" id="lyrics-hint">«Fallen» 정식 가사 · 눌러서 펼치기</span>
         </span>
         <span class="lyrics-chevron" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
@@ -750,6 +750,18 @@
       var box = document.getElementById('lyrics-text');
       if (!btn || !box) return;
 
+      var panel = btn.closest('.lyrics-box');
+      var hint = document.getElementById('lyrics-hint');
+      if (panel && hint) {
+        var HINT_OPEN = '«Fallen» 정식 가사 · 눌러서 접기';
+        var HINT_CLOSED = '«Fallen» 정식 가사 · 눌러서 펼치기';
+        var syncHint = function () {
+          hint.textContent = panel.open ? HINT_OPEN : HINT_CLOSED;
+        };
+        panel.addEventListener('toggle', syncHint);
+        syncHint();
+      }
+
       var label = btn.querySelector('.copy-label');
       var idleLabel = label ? label.textContent : '가사 복사';
       var timer = null;
@@ -771,7 +783,7 @@
 
       function flash(ok) {
         btn.classList.toggle('done', ok);
-        if (label) label.textContent = ok ? '복사됨' : '직접 복사해 주세요';
+        if (label) label.textContent = ok ? '복사됨 ✓' : '직접 복사해 주세요';
         clearTimeout(timer);
         timer = setTimeout(function () {
           btn.classList.remove('done');
