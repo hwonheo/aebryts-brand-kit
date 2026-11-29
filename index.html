@@ -1,21 +1,54 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AEBRYTS · Frostlune 공식 브랜드 킷 — 통합 애니메이션 로고와 «Fallen» 데뷔 싱글 정보." />
+  <meta name="description" content="AEBRYTS · Frostlune 공식 브랜드 킷 — 통합 로고(Dark·Light)와 «Fallen» 데뷔 싱글 정보." />
   <title>AEBRYTS · Frostlune — Brand Kit</title>
+  <link rel="icon" type="image/png" href="assets/aebryts-dark-avatar.png" />
+  <link rel="apple-touch-icon" href="assets/aebryts-dark-avatar.png" />
+  <script>
+    /* 테마 복원: 페이지가 그려지기 전에 적용해 깜빡임을 막는다 */
+    (function () {
+      try {
+        var t = localStorage.getItem('aebryts_theme');
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --accent: #ff007a;
-      --accent-soft: rgba(255, 0, 122, 0.08);
+      --accent-glow: rgba(255, 0, 122, 0.28);
+      --transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #07070b;
+      --surface: #0f1017;
+      --stage-dark: #000000;
+      --stage-light: #ffffff;
+      --border: rgba(255, 255, 255, 0.1);
+      --hairline: rgba(255, 255, 255, 0.08);
+      --text: #f5f6fa;
+      --muted: #9aa0b4;
+      --pill-bg: #171924;
+      --accent-soft: rgba(255, 0, 122, 0.12);
+      --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-theme="light"] {
       --bg: #f4f5f9;
       --surface: #ffffff;
+      --stage-dark: #000000;
+      --stage-light: #ffffff;
       --border: rgba(15, 18, 34, 0.1);
       --hairline: rgba(15, 18, 34, 0.08);
       --text: #0d1021;
       --muted: #5a6178;
-      --pill-bg: #eff1f7;
+      --pill-bg: #e8eaf2;
+      --accent-soft: rgba(255, 0, 122, 0.08);
+      --card-shadow: 0 12px 32px rgba(13, 16, 33, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,6 +60,7 @@
       line-height: 1.6;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+      transition: background var(--transition), color var(--transition);
     }
 
     .container {
@@ -45,6 +79,7 @@
       padding-bottom: 28px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 36px;
+      transition: border-color var(--transition);
     }
 
     .brand-title {
@@ -67,14 +102,21 @@
       letter-spacing: -0.02em;
     }
 
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .draft-link {
       text-decoration: none;
       font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 0.01em;
       color: var(--accent);
-      background: var(--surface);
-      border: 1px solid rgba(255, 0, 122, 0.45);
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 0, 122, 0.4);
       padding: 8px 15px;
       border-radius: 999px;
       white-space: nowrap;
@@ -86,6 +128,52 @@
       border-color: var(--accent);
       color: #ffffff;
     }
+
+    html[data-theme="light"] .draft-link {
+      background: #ffffff;
+      border-color: rgba(255, 0, 122, 0.45);
+    }
+
+    html[data-theme="light"] .draft-link:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--pill-bg);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 4px;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .mode-btn:not(.active):hover { color: var(--text); }
 
     /* Section */
     .section-head {
@@ -108,29 +196,50 @@
       color: var(--muted);
     }
 
-    /* Unified Logo Showcase */
-    .logo-showcase {
+    /* Unified Logo Grid */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
       max-width: 620px;
       margin: 0 auto 44px;
+    }
+
+    body.is-parallel .logo-grid {
+      max-width: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .logo-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 12px 32px rgba(13, 16, 33, 0.06);
+      box-shadow: var(--card-shadow);
+      display: none;
+      flex-direction: column;
+      transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
     }
 
-    .logo-frame {
-      background: #ffffff;
-      border: 1px solid var(--hairline);
-      border-radius: 14px;
-      margin: 20px 20px 0;
-      padding: 18px;
+    html[data-theme="dark"] .logo-card.variant-dark { display: flex; }
+    html[data-theme="light"] .logo-card.variant-light { display: flex; }
+
+    body.is-parallel .logo-card.variant-dark,
+    body.is-parallel .logo-card.variant-light { display: flex; }
+
+    .logo-stage {
+      padding: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
+      min-height: 240px;
+      transition: background var(--transition);
     }
 
-    .logo-frame img {
+    .logo-stage.force-dark { background: var(--stage-dark); }
+    .logo-stage.force-light { background: var(--stage-light); }
+
+    .logo-stage img {
       display: block;
       width: 100%;
       max-width: 420px;
@@ -143,6 +252,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      border-top: 1px solid var(--border);
+      transition: border-color var(--transition);
     }
 
     .logo-meta .title {
@@ -174,11 +285,33 @@
       color: var(--accent);
     }
 
-    @media (max-width: 560px) {
-      .logo-frame {
-        margin: 14px 14px 0;
-        padding: 10px;
+    @media (max-width: 720px) {
+      body.is-parallel .logo-grid { gap: 10px; }
+
+      body.is-parallel .logo-stage {
+        padding: 12px;
+        min-height: 0;
       }
+
+      body.is-parallel .logo-stage img {
+        max-width: 100%;
+      }
+
+      body.is-parallel .logo-meta {
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      body.is-parallel .logo-meta .title { font-size: 12.5px; }
+      body.is-parallel .logo-meta .sub { font-size: 11px; }
+    }
+
+    @media (max-width: 560px) {
+      .mode-btn { font-size: 12px; padding: 7px 11px; }
+
+      .logo-stage { padding: 14px; min-height: 200px; }
 
       .logo-meta {
         padding: 14px 16px;
@@ -198,7 +331,8 @@
       grid-template-columns: 220px 1fr;
       gap: 28px;
       align-items: center;
-      box-shadow: 0 12px 32px rgba(13, 16, 33, 0.06);
+      box-shadow: var(--card-shadow);
+      transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
     }
 
     @media (max-width: 680px) {
@@ -298,25 +432,51 @@
         <span class="eyebrow">Official Brand Kit</span>
         <h1>AEBRYTS · Frostlune</h1>
       </div>
-      <a class="draft-link" href="release-draft.html">Release Drafts →</a>
+
+      <div class="controls">
+        <a class="draft-link" href="release-draft.html">Release Drafts →</a>
+        <div class="mode-switch" role="group" aria-label="테마 전환">
+          <button class="mode-btn" id="btn-light" type="button" onclick="setMode('light')" aria-pressed="false">☀️ White (Light)</button>
+          <button class="mode-btn" id="btn-dark" type="button" onclick="setMode('dark')" aria-pressed="false">🌙 Dark</button>
+          <button class="mode-btn" id="btn-parallel" type="button" onclick="setMode('parallel')" aria-pressed="false">🌓 Parallel</button>
+        </div>
+      </div>
     </header>
 
     <div class="section-head">
       <h2>Artist &amp; Label Logos</h2>
-      <span>아티스트와 레이블 통합 로고 · 1종</span>
+      <span id="mode-caption">아티스트와 레이블 통합 로고 · Dark / Light 2종</span>
     </div>
 
-    <div class="logo-showcase" id="logo-showcase">
-      <div class="logo-frame">
-        <img src="assets/aebryts-frostlune-v1.gif" width="620" height="620"
-             alt="AEBRYTS · Frostlune 통합 애니메이션 로고 (Animated GIF)" />
-      </div>
-      <div class="logo-meta">
-        <div>
-          <div class="title">AEBRYTS · Frostlune — Unified Animated Logo</div>
-          <div class="sub">620 × 620 · Animated GIF (21 frames)</div>
+    <div class="logo-grid" id="logo-grid">
+      <!-- Unified Dark -->
+      <div class="logo-card variant-dark">
+        <div class="logo-stage force-dark">
+          <img src="assets/aebryts-frostlune-dark.jpg" width="640" height="640"
+               alt="AEBRYTS · Frostlune 통합 로고 — Dark (검정 배경)" />
         </div>
-        <a class="dl-btn" href="assets/aebryts-frostlune-v1.gif" download="AEBRYTS-Frostlune-v1.gif">GIF 저장</a>
+        <div class="logo-meta">
+          <div>
+            <div class="title">AEBRYTS · Frostlune — Dark</div>
+            <div class="sub">Unified logo · On Black · 640 × 640 JPG</div>
+          </div>
+          <a class="dl-btn" href="assets/aebryts-frostlune-dark.jpg" download="AEBRYTS-Frostlune-v1-dark.jpg">저장</a>
+        </div>
+      </div>
+
+      <!-- Unified Light -->
+      <div class="logo-card variant-light">
+        <div class="logo-stage force-light">
+          <img src="assets/aebryts-frostlune-light.jpg" width="640" height="640"
+               alt="AEBRYTS · Frostlune 통합 로고 — Light (흰 배경)" />
+        </div>
+        <div class="logo-meta">
+          <div>
+            <div class="title">AEBRYTS · Frostlune — Light</div>
+            <div class="sub">Unified logo · On White · 640 × 640 JPG</div>
+          </div>
+          <a class="dl-btn" href="assets/aebryts-frostlune-light.jpg" download="AEBRYTS-Frostlune-v1-light.jpg">저장</a>
+        </div>
       </div>
     </div>
 
@@ -345,5 +505,42 @@
       </div>
     </div>
   </div>
+
+  <script>
+    var THEME_KEY = 'aebryts_theme';
+    var CAPTIONS = {
+      dark: '아티스트와 레이블 통합 로고 · Dark / Light 2종',
+      light: '아티스트와 레이블 통합 로고 · Dark / Light 2종',
+      parallel: '다크 & 라이트 통합 로고 2종 나란히 비교 중'
+    };
+
+    function setMode(mode) {
+      var html = document.documentElement;
+      var body = document.body;
+      var theme = mode === 'light' ? 'light' : 'dark';
+
+      html.setAttribute('data-theme', theme);
+      body.classList.toggle('is-parallel', mode === 'parallel');
+
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+
+      ['light', 'dark', 'parallel'].forEach(function (m) {
+        var btn = document.getElementById('btn-' + m);
+        if (!btn) return;
+        var on = m === mode;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      var caption = document.getElementById('mode-caption');
+      if (caption) caption.textContent = CAPTIONS[mode];
+    }
+
+    (function initMode() {
+      var saved = 'dark';
+      try { saved = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
+      setMode(saved === 'light' ? 'light' : 'dark');
+    })();
+  </script>
 </body>
 </html>
