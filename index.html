@@ -423,6 +423,154 @@
       transform: translateY(-1px);
       opacity: 0.92;
     }
+
+    .spec-item .isrc {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+
+    /* Official Lyrics */
+    .lyrics-box {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .lyrics-box > summary {
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      transition: background 0.2s ease;
+    }
+
+    .lyrics-box > summary::-webkit-details-marker { display: none; }
+    .lyrics-box > summary::marker { content: ""; }
+    .lyrics-box > summary:hover { background: var(--pill-bg); }
+
+    .lyrics-summary-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .lyrics-summary-text .label {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .lyrics-summary-text .sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .lyrics-chevron {
+      flex: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition), color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lyrics-chevron svg { width: 13px; height: 13px; }
+
+    .lyrics-box[open] .lyrics-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+      border-color: rgba(255, 0, 122, 0.45);
+    }
+
+    .lyrics-body {
+      padding: 0 22px 22px;
+      border-top: 1px solid var(--hairline);
+      transition: border-color var(--transition);
+    }
+
+    .lyrics-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 0 12px;
+    }
+
+    .lyrics-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .copy-lyrics {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .copy-lyrics svg { width: 14px; height: 14px; }
+
+    .copy-lyrics:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .copy-lyrics.done {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .lyrics-text {
+      white-space: pre-wrap;
+      font-size: 15px;
+      line-height: 2.05;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      background: var(--pill-bg);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 22px 24px;
+      overflow-wrap: break-word;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    @media (max-width: 560px) {
+      .lyrics-box > summary { padding: 16px 18px; }
+      .lyrics-body { padding: 0 18px 18px; }
+      .lyrics-text { font-size: 14px; line-height: 2; padding: 18px 18px; }
+    }
   </style>
 </head>
 <body>
@@ -494,6 +642,7 @@
         <div class="specs">
           <div class="spec-item"><strong>Tempo / Length</strong>148 BPM · 03:30</div>
           <div class="spec-item"><strong>Audio Spec</strong>24-bit · 48 kHz WAV</div>
+          <div class="spec-item"><strong>ISRC</strong><span class="isrc">QTAFC2668087</span></div>
           <div class="spec-item"><strong>Credits</strong>Music &amp; Lyrics by Hwon Heo</div>
           <div class="spec-item"><strong>AI Persona</strong>AEBRYTS (All audio)</div>
         </div>
@@ -504,6 +653,60 @@
         </div>
       </div>
     </div>
+
+    <details class="lyrics-box">
+      <summary>
+        <span class="lyrics-summary-text">
+          <span class="label">Official Lyrics · Japanese</span>
+          <span class="sub">«Fallen» 정식 가사 · 눌러서 펼치기</span>
+        </span>
+        <span class="lyrics-chevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+        </span>
+      </summary>
+      <div class="lyrics-body">
+        <div class="lyrics-toolbar">
+          <span class="lyrics-meta">ISRC · QTAFC2668087</span>
+          <button class="copy-lyrics" id="copy-lyrics" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M5.5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8v.7" /></svg>
+            <span class="copy-label">가사 복사</span>
+          </button>
+        </div>
+        <div class="lyrics-text" id="lyrics-text">今、この世界で 君に出会い
+今日まで生き抜いた 張り裂けそうな胸を掴んで
+終わらない闇さえ 切り裂いていく
+君がいる ただそれだけで 何度でも立ち上がれる
+
+息さえ詰まる 狂いそうな世界で
+ただ生き延びるだけで 血を流してた
+塗り潰された 絶望の淵で
+声さえ枯れて 立ち尽くしていた
+
+それでも 君と出会ってしまったから
+冷え切った心臓が 激しく脈打つ
+
+今、この世界で 君に出会い
+今日まで生き抜いた 張り裂けそうな胸を掴んで
+終わらない闇さえ 切り裂いていく
+君がいる ただそれだけで 何度でも立ち上がれる
+
+誰にも言えない 孤独の傷跡
+夜に溺れて 消えてしまいたかった
+震えるこの手を 掴んだ熱が
+呪いのような過去を 焼き尽くしていく
+
+もしも あの日 全てを捨てていたら
+この痛みさえ 抱えられなかった
+命が叫ぶ 君を失いたくないと
+
+今、この世界で 君に出会い
+今日まで生き抜いた 痛む胸を強く掻きむしった
+声の限り 明日へ叫ぶよ
+この命 燃やし尽くしても 君と生きてく
+
+この世界で、ただ君と</div>
+      </div>
+    </details>
   </div>
 
   <script>
@@ -540,6 +743,55 @@
       var saved = 'dark';
       try { saved = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
       setMode(saved === 'light' ? 'light' : 'dark');
+    })();
+
+    (function initLyricsCopy() {
+      var btn = document.getElementById('copy-lyrics');
+      var box = document.getElementById('lyrics-text');
+      if (!btn || !box) return;
+
+      var label = btn.querySelector('.copy-label');
+      var idleLabel = label ? label.textContent : '가사 복사';
+      var timer = null;
+
+      function legacyCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function flash(ok) {
+        btn.classList.toggle('done', ok);
+        if (label) label.textContent = ok ? '복사됨' : '직접 복사해 주세요';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove('done');
+          if (label) label.textContent = idleLabel;
+        }, 1900);
+      }
+
+      btn.addEventListener('click', function () {
+        var text = (box.textContent || '').replace(/\s+$/, '');
+        if (!text) return flash(false);
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(
+            function () { flash(true); },
+            function () { flash(legacyCopy(text)); }
+          );
+        } else {
+          flash(legacyCopy(text));
+        }
+      });
     })();
   </script>
 </body>
